@@ -202,7 +202,7 @@ good version on summarize the conversation to pixatrail ja phi2. So I add logic 
 
 ### version 117
 
-- Adding the ai model gemma 3.4 to this project. The docker container is working in linux server and agent is answerin to curl and inside of container. I also tested existing agents and those are working also.
+- Adding the AI model Gemma 3.4 to this project. The Docker container is working on a Linux server, and the agent is responding to curl requests within the container. I also tested existing agents, and they are working as expected.
 
 - Next step is to add the routes and analytics to gemma model and the create the routes to client desktop app.
 
