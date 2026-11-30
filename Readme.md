@@ -200,6 +200,12 @@ good version on summarize the conversation to pixatrail ja phi2. So I add logic 
 - Fixed the delete conversation issue.
 - Adding the logger to program (not ready yet)
 
+### version 117
+
+- Adding the ai model gemma 3.4 to this project. The docker container is working in linux server and agent is answerin to curl and inside of container. I also tested existing agents and those are working also.
+
+- Next step is to add the routes and analytics to gemma model and the create the routes to client desktop app.
+
 
 #### plan 01
 - Next step is build a react native app for android, that I can send prompts to agent and use it from desktop app and mobile. Of course every returned responces returns also analytics from that sended prompt.

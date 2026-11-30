@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  # -------------------------------
+  # OLLAMA DAEMON (GEMMA BACKEND)
+  # -------------------------------
+  ollama-gemma-backend:
+    image: ollama/ollama:latest
+    container_name: ollama-gemma-backend
+    gpus: all
+    restart: unless-stopped
+    ports:
+      - "11441:11434"
+    volumes:
+      - /data/ai-agent2/ai-agent4/ollama/models:/root/.ollama/models:rw
+      - /data/ai-agent2/ai-agent4/ollama/data:/root/.ollama:rw
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sS http://localhost:11434/api/tags || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # -------------------------------
+  # FASTAPI CONTROLLER
+  # -------------------------------
+  ollama-gemma:
+    build:
+      context: /data/ai-agent2/ai-agent4/app
+      dockerfile: /data/ai-agent2/ai-agent4/app/Dockerfile
+
+    image: local/ollama-gemma:latest
+    container_name: ollama-gemma
+
+    gpus: all
+    restart: unless-stopped
+
+    ports:
+      - "11442:11436"
+
+    volumes:
+      - /data/ai-agent2/ai-agent4/app:/app:ro
+      - /data/ai-agent2/ai-agent4/ollama/data:/root/.ollama:rw
+
+    environment:
+      - DATABASE_PATH=/root/.ollama/gemma.db
+      - GEMMA_URL=http://ollama-gemma-backend:11434
+
+    depends_on:
+      - ollama-gemma-backend
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sS http://localhost:11436/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  default:
+    name: ai-net
