@@ -40,7 +40,8 @@ API_KEY = os.getenv("API_KEY", "ThisIsThePassw0rd!") # tyhjä jos ei asetettu
 AGENT_DEFAULT_MODEL = {
     "pixatrail": "pixtral-12b-q2:latest",
     "ollama-dev": "phi_2_gguf:latest",
-    "ollama-qwen": "qwen2.5:7b"
+    "ollama-qwen": "qwen2.5:7b",
+    "ollama-gemma": "gemma3:4b"
 }
 # Dummy data
 
@@ -214,7 +215,7 @@ class App:
         # AgentDialogin tulee palauttaa agentin avain (esim. "ollama-qwen")
         from dialogs.agent_dialog import AgentDialog
         # Jos sinulla on lista avaimista, käytä sitä; muuten käytä repo.agent_keys tai kovakoodattua listaa
-        agent_keys = getattr(self.repo, "agent_keys", None) or ["pixatrail", "ollama-dev", "ollama-qwen"]
+        agent_keys = getattr(self.repo, "agent_keys", None) or ["pixatrail", "ollama-dev", "ollama-qwen", "ollama-gemma"]
         dlg = AgentDialog(self.root, agent_keys, initial=True)
         chosen = dlg.show()
         if chosen:
@@ -229,7 +230,7 @@ class App:
 # Muissa paikoissa (ei startup)
     def open_agent_picker(self):
         from dialogs.agent_dialog import AgentDialog
-        agent_keys = getattr(self.repo, "agent_keys", None) or ["pixatrail", "ollama-dev", "ollama-qwen"]
+        agent_keys = getattr(self.repo, "agent_keys", None) or ["pixatrail", "ollama-dev", "ollama-qwen", "ollama-gemma"]
         # Jos haluat näyttönimet, lähetä pareja: [(id, display_name), ...]
         agents_for_dialog = [(k, k) for k in agent_keys]  # tai käytä display_name jos saat sen repo:sta
         dlg = AgentDialog(self.root, agents_for_dialog, initial=False)

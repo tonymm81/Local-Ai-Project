@@ -46,6 +46,9 @@ AGENT_URLS = {#version 109
     "pixatrail": os.getenv("OLLAMA_PIXATRAIL_URL", "http://127.0.0.1:7860"),
     "ollama-dev": os.getenv("OLLAMA_DEV_URL", "http://127.0.0.1:7861"),
     "ollama-qwen": os.getenv("OLLAMA_QWEN_URL", "http://127.0.0.1:11440"),
+    "ollama-gemma": os.getenv(
+    "OLLAMA_GEMMA_URL",
+    "http://127.0.0.1:11442") # version 117
 }
 
 # Only the actions you actually use (no 'models' entry)
@@ -61,8 +64,10 @@ AGENT_ENDPOINTS = {#version 109
 AGENT_OVERRIDES = {#version 109
     "pixatrail": { "generate": "/api/generate" },   # pixatrail uses /api/generate
     "ollama-dev": { "generate": "/generate" },      # dev agent uses /api/generate
-    "ollama-qwen": { "generate": "/generate" }      # qwen uses /generate (no /api/)
+    "ollama-qwen": { "generate": "/generate" },      # qwen uses /generate (no /api/)
+    "ollama-gemma": {"generate": "/generate"},
 }
+
 
 def resolve_upstream(agent_name: str):
     if not agent_name:
@@ -862,7 +867,12 @@ async def build_summary_chain(conversation_title,  agent=None, model=None): #Ver
             + "\n".join(phi_parts)
             + "\n"
         )
-
+    elif agent == "ollama-gemma": # version 117
+        chain = (
+            "Here is a short summary of the previous conversation:\n\n"
+            + "\n".join(parts)
+            + "\n"
+        )
 
     logger.info(
             "Summary chain built for conversation_title=%s: %d items; chain=%s",
