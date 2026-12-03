@@ -59,13 +59,17 @@ Desktopapp folder is windows app, where user can communicate to chosen agent.
 
 - And new issue agai and again and again. Proxyserver gives a sql error and nothing helps to it.
 
-### version 107
+### Version 107
 
-- Added to client app radio buttons, where user can select, what agent is answering to prompt.
-- Added the routes to server in ollama-proxy-server.py and nd_json_parser.py
-- Ui updated. Now the agents are responding to python app in client computer. 
-- Lets merge the branch for this version
+- Added radio buttons to the client app, where users can select the agent answering the prompt.
 
+- Added routes to the server in `ollama-proxy-server.py` and `nd_json_parser.py`.
+
+- UI updated.
+
+Now the agents are responding to the Python app on the client computer.
+
+- Let’s merge this branch for this version.
 
 ### version 108
 - Fixing the reset agent from user ui. Now it is working and it is resetting the containers and proxy service.
@@ -74,27 +78,37 @@ Desktopapp folder is windows app, where user can communicate to chosen agent.
 #### bug
 - the cancelbutton does not do anything, so I think that admin_reset.py has some issues but I need to check the logs, before contiuing troubleshooting. (Fixed on 108)
 
-### version 109
+### Version 109
 - Planning to add conversation history for this project
 
-#### backend updates
-- Agent qwen has now the conversation history feature updated and tested.
-- Agent dev has now new conversation feature and it is tested.
-- Agent pixatrail has now updated with new features also. This features is tested now.
+#### Backend Updates
+- Agent Qwen has now the conversation history feature updated and tested.
 
-- Proxy server updated and tested
+- Agent Dev has now a new conversation feature and it is tested.
+
+- Agent Pixatrail has now updated with new features as well.
+
+These features are tested now.
+
 #### in next version:
 
 - Desktopapp need to plan and update to correct endpoints. 
 
-### version 110
+### Version 110
 
-- Added plans, how we should build the user ui app. When this is working, then we create same kind on react native app.
+- Added plans on how we should build the user UI app.
 
-- Created new ui with new logic and routes. I have added the ai agent ui plan.drawio where is graphical user path and logic is explained in ai agent python app ui.txt plan.
+Once this is working, we will create a similar app for React Native.
 
-- For now ui let user to select existing conversation and pick the answer to continue the conversation.
-- Tested with all different agents. Deleting the conversation is also working. Agent response to app.
+- Created a new UI with new logic and routes.
+
+I have added an AI agent UI plan (draw.io) where the graphical user path and logic are explained in the AI agent Python app ui.txt plan.
+
+- For now, the UI allows users to select existing conversations and pick an answer to continue the conversation.
+
+- Tested with all different agents, and deleting a conversation is also working.
+
+The agent responds appropriately to the app.
 
 ### Version 111
 
@@ -127,7 +141,6 @@ It ensures that only the UI text is formatted, helping to prevent unnecessary gr
 - Some duplicate functions and old demo functions have been cleaned up.
 
 Please test this version and merge the branch into main.
-
 
 ### version 113
 - Adding the shutdown and update feature. I add this, because it would be nice to shutdown the linux server from app instead of connection with putty to server. 
@@ -215,7 +228,13 @@ I updated the client app, and it seems to work fine.
 So now I will run a couple of tests and verify that everything is working.
 After that, I will merge the branch to main.
 
+### Version 118
 
+- A popup window opens when a user sends a prompt to the AI model.
+
+This older gaming computer generates the answer, displaying server stats like CPU usage, GPU usage, running containers, and RAM usage.
+
+The popup will close automatically after the answer is returned to the client app.”
 
 #### plan 01
 - Next step is build a react native app for android, that I can send prompts to agent and use it from desktop app and mobile. Of course every returned responces returns also analytics from that sended prompt.

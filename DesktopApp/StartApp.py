@@ -15,6 +15,8 @@ from dialogs.new_or_old_dialog import NewOrOldDialog
 import os
 import traceback
 
+from widgets.server_monitor import ServerMonitorFrame # version 118
+
 from Formatters.TextFormatter import format_for_ui
 
 from api.client import ApiClient
@@ -453,6 +455,7 @@ class App:
             pass
 
         self._append_response_text("Sending prompt...")
+        self.show_monitor_popup() # version 118
 
         def task():
             try:
@@ -499,6 +502,10 @@ class App:
                 self.response_area.after(0, lambda: self._append_response_text(err_text))
 
             finally:
+                self.response_area.after(
+                        0,
+                        self.close_monitor_popup
+                    )
                 # generointi päättynyt — nollaa tila ja palauta nappi
                 def reset_ui_after_send():
                     try:
@@ -657,6 +664,50 @@ class App:
             logger.exception(
                     "No response area %s", text
                 )  #version 116
+
+    def show_monitor_popup(self):
+
+        if hasattr(self, "_monitor_window") and self._monitor_window:
+            return
+
+        self._monitor_window = tk.Toplevel(self.root)
+
+        self._monitor_window.title("AI Agent Working...")
+        self._monitor_window.geometry("400x725")
+
+        # LISÄÄ TÄHÄN
+        self._monitor_window.transient(self.root)
+        self._monitor_window.attributes("-topmost", True)
+
+        monitor = ServerMonitorFrame(
+            self._monitor_window
+        )
+
+        monitor.pack(
+            fill="both",
+            expand=True
+        )
+
+        
+
+
+    def close_monitor_popup(self):
+
+        try:
+
+            if hasattr(self, "_monitor_widget"):
+                self._monitor_widget.stop()
+
+            if hasattr(self, "_monitor_window") and self._monitor_window:
+                self._monitor_window.destroy()
+                self._monitor_window = None
+
+        except Exception as ex:
+            logger.error(
+                "Monitor popup close failed: %s",
+                ex
+            )
+
 
 if __name__ == "__main__":
     root = tb.Window(themename="darkly")  # valitse esim. "darkly", "cyborg"
