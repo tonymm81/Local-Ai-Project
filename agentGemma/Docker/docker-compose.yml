@@ -10,7 +10,9 @@ services:
     gpus: all
     restart: unless-stopped
     ports:
-      - "11441:11434"
+      #- "11441:11434"
+      - "127.0.0.1:11441:11434"
+
     volumes:
       - /data/ai-agent2/ai-agent4/ollama/models:/root/.ollama/models:rw
       - /data/ai-agent2/ai-agent4/ollama/data:/root/.ollama:rw
@@ -35,7 +37,9 @@ services:
     restart: unless-stopped
 
     ports:
-      - "11442:11436"
+      #- "11442:11436"
+      - "127.0.0.1:11442:11436"
+
 
     volumes:
       - /data/ai-agent2/ai-agent4/app:/app:ro

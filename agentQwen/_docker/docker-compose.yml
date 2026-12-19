@@ -10,7 +10,8 @@ services:
     gpus: all
     restart: unless-stopped
     ports:
-      - "11439:11434"   # daemon API ulos
+      #- "11439:11434"   # daemon API ulos
+      - "127.0.0.1:11439:11434"
     volumes:
       - /data/ai-agent3/ollama/models:/root/.ollama/models:rw
       - /data/ai-agent3/ollama/data:/root/.ollama:rw
@@ -32,7 +33,8 @@ services:
     gpus: all
     restart: unless-stopped
     ports:
-      - "11440:11436"   # controller API ulos
+      #- "11440:11436"   # controller API ulos
+      - "127.0.0.1:11440:11436" 
     volumes:
       - /data/ai-agent3/app:/app:ro
       - /data/ai-agent3/ollama/data:/root/.ollama:rw

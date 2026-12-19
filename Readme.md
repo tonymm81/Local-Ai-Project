@@ -236,6 +236,14 @@ This older gaming computer generates the answer, displaying server stats like CP
 
 The popup will close automatically after the answer is returned to the client app.”
 
+### version 119
+- Safety update. I change the docker container ports that it is not visible anymore outside on linux server.
+- But when I was generating the docker image again here was issue. All Ai models like the updated ollama ollama/ollama:0.40.19 but pixatrail wont.
+I have to lock pixatrail olama version to image: ollama/ollama:0.20.7 that it started to work.
+
+- Next time, when updating the ollama all existing models should be locked on version image: ollama/ollama:0.40.19
+in docker file.
+
 #### plan 01
 - Next step is build a react native app for android, that I can send prompts to agent and use it from desktop app and mobile. Of course every returned responces returns also analytics from that sended prompt.
 

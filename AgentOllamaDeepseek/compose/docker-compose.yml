@@ -2,11 +2,13 @@ version: "3.8"
 
 services:
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama:pixtral-0207 # pixatrail is not supported in new version on ollama run time
+
     container_name: ollama
     gpus: all
     ports:
-      - "11435:11434"
+      #- "11435:11434"
+      - "127.0.0.1:11435:11434"
     environment:
       - OLLAMA_DEBUG=DEBUG
     volumes:
@@ -27,7 +29,8 @@ services:
     volumes:
       - ../mariadb_data:/var/lib/mysql
     ports:
-      - "3306:3306"
+      #- "3306:3306"
+      - "127.0.0.1:3306:3306"
     networks:
       - internal_net
     restart: unless-stopped

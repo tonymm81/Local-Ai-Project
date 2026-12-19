@@ -4,7 +4,8 @@ services:
     container_name: ollama-local
     gpus: all
     ports:
-      - "11436:11434"   # host 11436 -> container 11434, ei koske olemassa olevia 11435/11439/11440
+      #- "11436:11434"   # host 11436 -> container 11434, ei koske olemassa olevia 11435/11439/11440
+      - "127.0.0.1:11436:11434"
     volumes:
       - /data/ai-agent2/ollama:/root/.ollama   # oma malli‑hakemisto
     networks:
@@ -18,7 +19,8 @@ services:
     container_name: ollama-dev-local
     gpus: all
     ports:
-      - "7861:8000"
+      #- "7861:8000"
+      - "127.0.0.1:7861:8000"
     volumes:
       - /data/ai-agent2/app:/app
       - /data/ai-agent2/data/agent.db:/data/agent.db
