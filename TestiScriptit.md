@@ -89,6 +89,18 @@ curl -sS "http://127.0.0.1:8080/proxy/pixatrail/conversations/Aamurutiini%3F/mes
 curl -v -X DELETE "http://127.0.0.1:8080/proxy/pixatrail/conversations/Aamurutiini%3F"
 
 
+### Gemma
+curl -X POST http://127.0.0.1:8080/generate \
+-H "Content-Type: application/json" \
+-d '{
+  "agent":"ollama-gemma",
+  "action":"generate",
+  "prompt":"Hello Gemma",
+  "model":"gemma3:4b",
+  "conversation_title":"GemmaTest",
+  "user_id":"tester"
+}'
+
 ### summary feature in version 114 testing:
 
 - example body for summarise lmm model answer with qwen:
